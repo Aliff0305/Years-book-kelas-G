@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Years Book 2026 — Album Kenangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient desk lighting & grain -->
+  <div class="desk-backdrop" aria-hidden="true">
+    <div class="desk-glow desk-glow-1"></div>
+    <div class="desk-glow desk-glow-2"></div>
+    <div class="desk-vignette"></div>
+  </div>
+
+  <!-- Top Minimal Header -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-badge">2026</span>
+      <div class="brand-text">
+        <span class="brand-title">YEARS BOOK</span>
+        <span class="brand-sub">Album Kenangan Digital</span>
+      </div>
+    </div>
+
+    <nav class="topbar-chapters" id="chapterPills" aria-label="Navigasi Bab">
+      <!-- Populated dynamically -->
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btnViewToggle" title="Ubah ke Mode Galeri">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span class="btn-label">Galeri</span>
+      </button>
+      <button class="icon-btn" id="btnPagesDrawer" title="Daftar Halaman">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round" />
+        </svg>
+        <span class="btn-label">Halaman</span>
+      </button>
+      <button class="icon-btn" id="btnEditToggle" title="Mode Edit Teks &amp; Keterangan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 20h9" stroke-linecap="round" />
+          <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+        <span class="btn-label">Edit</span>
+      </button>
+      <button class="icon-btn icon-only" id="btnFullscreen" title="Layar Penuh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage: 3D Book View -->
+  <main class="stage" id="bookStage">
+    <!-- Side Arrow Quick Nav (Desktop) -->
+    <button class="side-nav side-nav-prev" id="btnPrevSide" aria-label="Halaman Sebelumnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <div class="book-viewport" id="bookViewport">
+      <div class="book-wrapper" id="bookWrapper">
+        <div class="book-shadow" aria-hidden="true"></div>
+        <div class="book" id="book">
+          <!-- 3D Flipbook leaves injected by app.js -->
+        </div>
+      </div>
+
+      <!-- Mobile Single-Page Reader -->
+      <div class="mobile-reader" id="mobileReader" aria-live="polite">
+        <!-- Rendered on <= 880px -->
+      </div>
+    </div>
+
+    <button class="side-nav side-nav-next" id="btnNextSide" aria-label="Halaman Berikutnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </main>
+
+  <!-- Gallery Mode View -->
+  <section class="gallery-stage hidden" id="galleryStage" aria-label="Mode Galeri">
+    <div class="gallery-header">
+      <div>
+        <p class="gallery-eyebrow">ARSIP LENGKAP 2026</p>
+        <h2 class="gallery-title">Semua Foto Kenangan</h2>
+      </div>
+      <div class="gallery-filters" id="galleryFilters">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- Floating Bottom Dock -->
+  <footer class="bottom-dock" id="bottomDock">
+    <button class="dock-btn" id="btnFirstPage" title="Ke Sampul Depan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 17l-5-5 5-5M11 17l-5-5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button class="dock-btn" id="btnPrevPage" title="Halaman Sebelumnya (Panah Kiri)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Sebelumnya</span>
+    </button>
+
+    <div class="dock-progress">
+      <span class="dock-page-label" id="pageStatusText">Sampul Depan</span>
+      <div class="progress-track" id="progressTrack" title="Klik untuk melompat ke halaman">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <button class="dock-btn" id="btnNextPage" title="Halaman Berikutnya (Panah Kanan)">
+      <span>Berikutnya</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button class="dock-btn" id="btnLastPage" title="Ke Sampul Belakang">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 17l5-5-5-5M13 17l5-5-5-5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </footer>
+
+  <!-- Pages Drawer Overlay -->
+  <aside class="pages-drawer hidden" id="pagesDrawer" aria-label="Daftar Semua Halaman">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <p class="drawer-eyebrow">PETA HALAMAN</p>
+          <h3>Navigasi Cepat Album</h3>
+        </div>
+        <button class="close-circle" id="btnCloseDrawer" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="drawer-list" id="drawerList">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="drawer-foot">
+        <p class="drawer-tip">
+          Tips: Gunakan tombol panah <strong>&larr; / &rarr;</strong> pada keyboard untuk membalik halaman buku, atau klik foto untuk memperbesar.
+        </p>
+        <button class="reset-btn" id="btnResetEdits">Reset Perubahan Lokal</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal hidden" id="photoModal" role="dialog" aria-modal="true" aria-label="Tampilan Foto Penuh">
+    <div class="modal-backdrop" id="photoModalBackdrop"></div>
+    <div class="modal-content photo-modal-content">
+      <button class="modal-close" id="btnClosePhotoModal" aria-label="Tutup">&times;</button>
+      <button class="modal-nav modal-nav-prev" id="btnModalPrev" aria-label="Foto Sebelumnya">&#10094;</button>
+      <div class="modal-media-wrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <button class="modal-nav modal-nav-next" id="btnModalNext" aria-label="Foto Berikutnya">&#10095;</button>
+      <div class="modal-caption-bar">
+        <div class="modal-caption-info">
+          <span class="modal-chapter-tag" id="modalChapterTag"></span>
+          <p class="modal-caption-text" id="modalCaptionText"></p>
+          <span class="modal-meta-text" id="modalMetaText"></span>
+        </div>
+        <div class="modal-caption-actions">
+          <button class="pill-btn" id="btnModalEditCaption">Edit Keterangan</button>
+          <a class="pill-btn pill-primary" id="btnModalDownload" href="#" download>Unduh Foto</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Theater Modal -->
+  <div class="modal hidden" id="videoModal" role="dialog" aria-modal="true" aria-label="Pemutar Video Kenangan">
+    <div class="modal-backdrop" id="videoModalBackdrop"></div>
+    <div class="modal-content video-modal-content">
+      <button class="modal-close" id="btnCloseVideoModal" aria-label="Tutup">&times;</button>
+      <div class="video-player-frame">
+        <video id="modalVideo" controls playsinline preload="metadata"></video>
+        <div class="video-fallback hidden" id="videoFallback">
+          <p id="videoFallbackText">Memuat video...</p>
+          <a class="pill-btn pill-primary" id="btnVideoFallbackOpen" href="#" download>Unduh / Buka Video</a>
+        </div>
+      </div>
+      <div class="modal-caption-bar">
+        <div class="modal-caption-info">
+          <span class="modal-chapter-tag" id="videoChapterTag">REKAMAN 2026</span>
+          <p class="modal-caption-text" id="videoTitleText"></p>
+          <span class="modal-meta-text" id="videoCaptionText"></span>
+        </div>
+        <div class="modal-caption-actions">
+          <a class="pill-btn pill-primary" id="btnVideoDownload" href="#" download>Unduh Video</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for Interactive Chapter Preview Uploads -->
+  <input type="file" id="chapterFileInput" accept="image/*" multiple hidden />
+
+  <script src="data/album-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
